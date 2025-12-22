@@ -31,10 +31,10 @@ if (isset($_POST['submit'])) {
         exit();
     }
     
-    // 3. MÃ HÓA MẬT KHẨU VỚI password_hash() - SỬA Ở ĐÂY
+    // 3. MÃ HÓA MẬT KHẨU VỚI password_hash()
     $hashed_password = md5($password);
     
-    // 4. THÊM VÀO DATABASE - SỬA CỘT password
+    // 4. THÊM VÀO DATABASE
     $sql = "INSERT INTO users (fullname, username, password, email, phone, address, role, created)
             VALUES (:fullname, :username, :password, :email, :phone, :address, 1, NOW())";
     
@@ -51,7 +51,7 @@ if (isset($_POST['submit'])) {
         $emailSent = sendRegistrationEmail($email, $fullname, $username);
         
         // 6. CHUYỂN HƯỚNG
-        header("location:login.php?rs=success&email=" . urlencode($email));
+        header("location:login.php?rs=success&email=" . urlencode($email)); // mã hóa chuỗi(email)
         exit();
     } else {
         header("location:register.php?rf=fail");

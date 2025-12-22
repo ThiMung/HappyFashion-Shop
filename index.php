@@ -44,9 +44,11 @@ if (isset($_SESSION['cart'])) {
 
     <div class="main">
         <!-- slide -->
+    <?php include("model/slide.php"); ?>
         <!-- class="clearfix" -->
 
         <!-- Banner -->
+    <?php include("model/banner.php"); ?>
         <!-- /banner -->
 
         <!-- Content -->
@@ -202,6 +204,7 @@ if (isset($_SESSION['cart'])) {
 
         <!-- partner -->
         <div class="container">
+            <?php include("model/partner.php"); ?>
         </div>
         <!-- partner -->
 
